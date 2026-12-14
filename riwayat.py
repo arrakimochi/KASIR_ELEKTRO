@@ -5,7 +5,7 @@ import io
 import json
 import streamlit as st
 import pandas as pd
-from utils.helper import format_rupiah, generate_receipt_pdf
+from helper import format_rupiah, generate_receipt_pdf
 
 st.title("📜 Riwayat Transaksi")
 
@@ -15,6 +15,19 @@ transactions = db.get_transactions()
 if transactions.empty:
     st.info("📭 Belum ada transaksi.")
     st.stop()
+# ==================== DEFENSIVE DB INIT ====================
+from database import Database
+
+if "db" not in st.session_state:
+    st.session_state.db = Database()
+if "cart" not in st.session_state:
+    st.session_state.cart = []
+if "promo_code" not in st.session_state:
+    st.session_state.promo_code = None
+if "flash_sale_end" not in st.session_state:
+    st.session_state.flash_sale_end = None
+if "chat_history" not in st.session_state:
+    st.session_state.chat_history = []
 
 # ==================== TABEL RIWAYAT ====================
 display_df = transactions.copy()

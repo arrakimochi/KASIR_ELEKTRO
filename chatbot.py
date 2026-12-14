@@ -6,7 +6,7 @@ import streamlit as st
 st.title("🤖 Chatbot Toko")
 st.caption("Tanyakan tentang: Promo, Cara Membeli, Pembayaran, Flash Sale, atau Kontak.")
 # ==================== DEFENSIVE DB INIT ====================
-from utils.database import Database
+from database import Database
 
 if "db" not in st.session_state:
     st.session_state.db = Database()

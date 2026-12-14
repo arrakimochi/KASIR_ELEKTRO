@@ -76,7 +76,7 @@ with st.sidebar:
 with st.sidebar:
     st.divider()
     st.metric("🛍️ Item Keranjang", sum(i["quantity"] for i in st.session_state.cart))
-    if st.button("🔄 Reset Keranjang", reset_cart_btn):
+    if st.button("🔄 Reset Keranjang", key="add_product_btn"):
         st.session_state.cart = []
         st.session_state.promo_code = None
         st.toast("Keranjang direset!")

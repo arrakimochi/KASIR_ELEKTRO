@@ -2,7 +2,7 @@
 pages/Keranjang.py - Halaman keranjang belanja.
 """
 import streamlit as st
-from utils.helper import format_rupiah, calculate_totals, PROMO_CODES
+from helper import format_rupiah, calculate_totals, PROMO_CODES
 
 st.title("🛒 Keranjang Belanja")
 
@@ -11,6 +11,19 @@ cart = st.session_state.cart
 if not cart:
     st.info("🛒 Keranjang masih kosong. Silakan pilih produk di halaman **Produk**.")
     st.stop()
+# ==================== DEFENSIVE DB INIT ====================
+from database import Database
+
+if "db" not in st.session_state:
+    st.session_state.db = Database()
+if "cart" not in st.session_state:
+    st.session_state.cart = []
+if "promo_code" not in st.session_state:
+    st.session_state.promo_code = None
+if "flash_sale_end" not in st.session_state:
+    st.session_state.flash_sale_end = None
+if "chat_history" not in st.session_state:
+    st.session_state.chat_history = []
 
 # ==================== DAFTAR ITEM ====================
 st.subheader("📋 Daftar Belanja")

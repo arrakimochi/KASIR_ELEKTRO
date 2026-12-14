@@ -34,15 +34,15 @@ if "chat_history" not in st.session_state:
 # Definisikan halaman manual
 pg = st.navigation({
     "🏠 Utama": [
-        st.Page("pages/Dashboard.py", title="Dashboard", icon="📊"),
-        st.Page("pages/Produk.py", title="Produk", icon="📦"),
-        st.Page("pages/Keranjang.py", title="Keranjang", icon="🛒"),
-        st.Page("pages/Checkout.py", title="Checkout", icon="💳"),
+        st.Page("dashboard.py", title="Dashboard", icon="📊"),
+        st.Page("produk.py", title="Produk", icon="📦"),
+        st.Page("keranjang.py", title="Keranjang", icon="🛒"),
+        st.Page("checkout.py", title="Checkout", icon="💳"),
     ],
     "📋 Lainnya": [
-        st.Page("pages/Riwayat.py", title="Riwayat", icon="📜"),
-        st.Page("pages/Testimoni.py", title="Testimoni", icon="⭐"),
-        st.Page("pages/Chatbot.py", title="Chatbot", icon="🤖"),
+        st.Page("riwayat.py", title="Riwayat", icon="📜"),
+        st.Page("testimoni.py", title="Testimoni", icon="⭐"),
+        st.Page("chatbot.py", title="Chatbot", icon="🤖"),
     ],
 })
 

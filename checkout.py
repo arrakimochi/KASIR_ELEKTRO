@@ -3,7 +3,7 @@ pages/Checkout.py - Halaman checkout & pembayaran.
 """
 import streamlit as st
 from datetime import datetime
-from utils.helper import (
+from helper import (
     format_rupiah,
     calculate_totals,
     calculate_installment,
@@ -19,7 +19,7 @@ if not cart:
     st.stop()
 
 # ==================== DEFENSIVE DB INIT ====================
-from utils.database import Database
+from database import Database
 
 if "db" not in st.session_state:
     st.session_state.db = Database()

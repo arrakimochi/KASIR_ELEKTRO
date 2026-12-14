@@ -3,7 +3,7 @@ app.py - Entry point aplikasi Electronic Cashier
 Menginisialisasi database, session state, dan sidebar.
 """
 import streamlit as st
-from utils.database import Database
+from database import Database
 
 # ==================== KONFIGURASI HALAMAN ====================
 st.set_page_config(

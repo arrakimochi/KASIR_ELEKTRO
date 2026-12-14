@@ -7,6 +7,20 @@ from datetime import datetime
 st.title("⭐ Testimoni Pelanggan")
 
 db = st.session_state.db
+# ==================== DEFENSIVE DB INIT ====================
+from database import Database
+
+if "db" not in st.session_state:
+    st.session_state.db = Database()
+if "cart" not in st.session_state:
+    st.session_state.cart = []
+if "promo_code" not in st.session_state:
+    st.session_state.promo_code = None
+if "flash_sale_end" not in st.session_state:
+    st.session_state.flash_sale_end = None
+if "chat_history" not in st.session_state:
+    st.session_state.chat_history = []
+
 
 # ==================== FORM TESTIMONI ====================
 st.subheader("📝 Berikan Testimoni Anda")

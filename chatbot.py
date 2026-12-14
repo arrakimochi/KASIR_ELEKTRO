@@ -5,6 +5,19 @@ import streamlit as st
 
 st.title("🤖 Chatbot Toko")
 st.caption("Tanyakan tentang: Promo, Cara Membeli, Pembayaran, Flash Sale, atau Kontak.")
+# ==================== DEFENSIVE DB INIT ====================
+from utils.database import Database
+
+if "db" not in st.session_state:
+    st.session_state.db = Database()
+if "cart" not in st.session_state:
+    st.session_state.cart = []
+if "promo_code" not in st.session_state:
+    st.session_state.promo_code = None
+if "flash_sale_end" not in st.session_state:
+    st.session_state.flash_sale_end = None
+if "chat_history" not in st.session_state:
+    st.session_state.chat_history = []
 
 # ==================== RIWAYAT CHAT ====================
 for msg in st.session_state.chat_history:
@@ -82,17 +95,3 @@ if st.session_state.chat_history:
     if st.button("🔄 Reset Percakapan"):
         st.session_state.chat_history = []
         st.rerun()
-
-# ==================== DEFENSIVE DB INIT ====================
-from database import Database
-
-if "db" not in st.session_state:
-    st.session_state.db = Database()
-if "cart" not in st.session_state:
-    st.session_state.cart = []
-if "promo_code" not in st.session_state:
-    st.session_state.promo_code = None
-if "flash_sale_end" not in st.session_state:
-    st.session_state.flash_sale_end = None
-if "chat_history" not in st.session_state:
-    st.session_state.chat_history = []

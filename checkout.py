@@ -18,6 +18,20 @@ if not cart:
     st.warning("🛒 Keranjang kosong. Silakan tambah produk terlebih dahulu.")
     st.stop()
 
+# ==================== DEFENSIVE DB INIT ====================
+from utils.database import Database
+
+if "db" not in st.session_state:
+    st.session_state.db = Database()
+if "cart" not in st.session_state:
+    st.session_state.cart = []
+if "promo_code" not in st.session_state:
+    st.session_state.promo_code = None
+if "flash_sale_end" not in st.session_state:
+    st.session_state.flash_sale_end = None
+if "chat_history" not in st.session_state:
+    st.session_state.chat_history = []
+
 # ==================== RINGKASAN ====================
 totals = calculate_totals(cart, st.session_state.promo_code)
 
